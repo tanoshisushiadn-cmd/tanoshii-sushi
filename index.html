@@ -118,6 +118,11 @@
     .bottom-nav { display: none; }
     .status { color: var(--muted); font-size: 10px; margin-top: 10px; }
     .status.error { color: #b51f32; }
+    .menu-loading { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 150px; padding: 28px 16px; color: var(--muted); text-align: center; font-size: 13px; font-weight: 700; }
+    .menu-loading[hidden] { display: none; }
+    .loading-spinner { width: 22px; height: 22px; flex: 0 0 22px; border: 3px solid #f0dfe1; border-top-color: var(--red); border-radius: 50%; animation: menuSpin .8s linear infinite; }
+    @keyframes menuSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }
     @media (max-width: 850px) {
       .hero-wrap { grid-template-columns: 1fr .8fr; }
       .hero-copy { padding-left: 34px; }
@@ -208,6 +213,10 @@
         </div>
         <div class="menu-tools">
           <input class="search" id="menuSearch" type="search" placeholder="Cari nama menu..." aria-label="Cari menu">
+        </div>
+        <div class="menu-loading" id="menuLoading" role="status" aria-live="polite">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span>Sedang memuat menu, mohon tunggu beberapa detik...</span>
         </div>
         <div class="menu-grid" id="menuGrid"></div>
         <div class="empty" id="menuEmpty">Menu tidak ditemukan. Coba kata kunci lain.</div>
@@ -388,7 +397,10 @@
     }
 
     async function loadData() {
+      const menuLoading = document.getElementById("menuLoading");
+      menuLoading.hidden = false;
       if (!API_URL) {
+        menuLoading.hidden = true;
         setLinks(appData.settings);
         renderMenu(appData.menu);
         renderLocations(appData.locations);
@@ -398,6 +410,7 @@
         const response = await fetch(API_URL, { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
+        menuLoading.hidden = true;
         appData = {
           settings: { ...FALLBACK.settings, ...(data.settings || {}) },
           menu: Array.isArray(data.menu) ? data.menu : [],
@@ -409,6 +422,7 @@
         document.getElementById("menuStatus").textContent = "Data menu berhasil dimuat dari Google Spreadsheet.";
         document.getElementById("locationStatus").textContent = "Data outlet berhasil dimuat dari Google Spreadsheet.";
       } catch (error) {
+        menuLoading.hidden = true;
         console.error("Gagal memuat data:", error);
         setLinks(appData.settings);
         renderMenu(appData.menu);
