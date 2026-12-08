@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#b51f32">
+  <meta name="theme-color" content="#f0c735">
   <meta name="description" content="Temukan menu dan outlet Tanoshii Sushi. Pesan sushi favoritmu dengan mudah.">
   <title>Tanoshii Sushi — Makan Sushi Enak Tanpa Boncos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,6 +180,31 @@
       .bottom-nav a { text-align: center; color: #746b6c; font-size: 9px; font-weight: 800; }
       .bottom-nav span { display: block; font-size: 18px; margin-bottom: 3px; }
     }
+
+    /* Japanese editorial header and sakura/torii hero ornaments */
+    header { border-bottom: 3px solid #b93632; background: rgba(255,253,244,.97); }
+    .nav { min-height: 94px; position: relative; }
+    .nav:after { content: "和 • TANOSHI"; position:absolute; left:50%; bottom:5px; transform:translateX(-50%); color:#b93632; font-size:8px; letter-spacing:.32em; font-weight:900; opacity:.72; white-space:nowrap; }
+    .brand-logo { filter: drop-shadow(0 2px 0 rgba(185,54,50,.08)); }
+    .nav-links a { letter-spacing:.08em; position:relative; }
+    .nav-links a:after { content:""; position:absolute; left:0; right:100%; bottom:-7px; height:2px; background:#b93632; transition:.2s; }
+    .nav-links a:hover:after { right:0; }
+    .hero-wrap { border:1px solid #e8c95e; background:linear-gradient(125deg,#fff7d7 0%,#ffe68a 56%,#fffdf4 100%); }
+    .hero-wrap:before { border:2px solid rgba(185,54,50,.13); }
+    .hero-copy { padding-bottom:64px; }
+    .japan-ornaments { position:absolute; inset:0; pointer-events:none; z-index:-1; }
+    .torii-art { position:absolute; width:150px; height:125px; right:14px; bottom:3px; opacity:.23; }
+    .sakura-art { position:absolute; width:72px; height:72px; right:22px; top:10px; opacity:.92; filter:drop-shadow(0 3px 3px #9b667322); }
+    .hero-copy { isolation:isolate; }
+    .hero-copy .eyebrow { letter-spacing:.24em; }
+    .see-more { color:#17130c !important; border-color:#c9a63c; background:#fffdf4; }
+    .see-more:hover { color:#17130c !important; background:#f4d76b; }
+    .order-mini { display:inline-flex; align-items:center; justify-content:center; flex:0 0 34px; width:34px; height:34px; padding:0; line-height:1; text-align:center; vertical-align:middle; box-sizing:border-box; border:1px solid #e7d38e; }
+    .menu-bottom { align-items:center; }
+    .menu-photo .tag { display:none !important; }
+    #lokasi { padding-top:26px; padding-bottom:22px; }
+    #lokasi .section-head { margin-bottom:16px; }
+    @media(max-width:700px) { .nav:after { display:none; } .torii-art { width:105px; height:95px; right:4px; bottom:0; } .sakura-art { width:55px; height:55px; right:8px; top:0; } .hero-copy { padding-bottom:34px; } }
   </style>
 </head>
 <body>
@@ -201,6 +226,10 @@
       <div class="container">
         <div class="hero-wrap">
           <div class="hero-copy">
+            <div class="japan-ornaments" aria-hidden="true">
+              <svg class="torii-art" viewBox="0 0 180 150" role="img"><path d="M18 25 Q90 5 162 25 L155 39 Q90 24 25 39 Z" fill="#b93632"/><path d="M34 39 L146 39 L140 51 L40 51 Z" fill="#8f2927"/><path d="M48 50 L60 50 L55 132 L43 132 Z M120 50 L132 50 L137 132 L125 132 Z" fill="#b93632"/><path d="M54 83 L126 83 L126 94 L54 94 Z" fill="#b93632"/><path d="M38 132 L142 132 L142 140 L38 140 Z" fill="#8f2927"/></svg>
+              <svg class="sakura-art" viewBox="0 0 120 120"><g fill="#ee9eb4" stroke="#d77d99" stroke-width="1.5"><ellipse cx="60" cy="28" rx="13" ry="24"/><ellipse cx="60" cy="28" rx="13" ry="24" transform="rotate(72 60 60)"/><ellipse cx="60" cy="28" rx="13" ry="24" transform="rotate(144 60 60)"/><ellipse cx="60" cy="28" rx="13" ry="24" transform="rotate(216 60 60)"/><ellipse cx="60" cy="28" rx="13" ry="24" transform="rotate(288 60 60)"/></g><circle cx="60" cy="60" r="9" fill="#f6c94b"/></svg>
+            </div>
             <div class="eyebrow">Japanese food • made with joy</div>
             <h1>Gak Perlu Mahal<br>Buat Makan Sushi</h1>
             <p>Nikmati berbagai pilihan sushi dan makanan Jepang favorit bersama Tanoshii Sushi. Temukan menu dan outlet terdekatmu.</p>
@@ -214,6 +243,17 @@
             <div class="seal">SUSHI<br>TIME!</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="lokasi">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">Find us</div><h2>Lokasi Outlet</h2></div>
+          <p class="section-desc">Kunjungi outlet Tanoshii Sushi terdekat. Klik tombol peta untuk melihat arah menuju outlet.</p>
+        </div>
+        <div class="location-grid" id="locationGrid"></div>
+        <div class="status" id="locationStatus">Menampilkan contoh lokasi. Data outlet akan terisi dari spreadsheet.</div>
       </div>
     </section>
 
@@ -236,16 +276,7 @@
       </div>
     </section>
 
-    <section id="lokasi">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="kicker">Find us</div><h2>Lokasi Outlet</h2></div>
-          <p class="section-desc">Kunjungi outlet Tanoshii Sushi terdekat. Klik tombol peta untuk melihat arah menuju outlet.</p>
-        </div>
-        <div class="location-grid" id="locationGrid"></div>
-        <div class="status" id="locationStatus">Menampilkan contoh lokasi. Data outlet akan terisi dari spreadsheet.</div>
-      </div>
-    </section>
+
 </main>
 
   <footer>
