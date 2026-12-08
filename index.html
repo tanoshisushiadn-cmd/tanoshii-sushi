@@ -11,17 +11,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --red: #b51f32;
+      --red: #d49b00;
       --red-dark: #861728;
-      --red-soft: #fff0f1;
-      --ink: #211c1c;
-      --muted: #777071;
-      --paper: #fffdfb;
-      --line: #eee5e3;
-      --gold: #d7aa63;
+      --red-soft: #fff5cf;
+      --ink: #302813;
+      --muted: #81775f;
+      --paper: #fffdf4;
+      --line: #efe5c7;
+      --gold: #e5b82f;
       --shadow: 0 12px 35px rgba(45, 18, 22, .09);
       --radius: 20px;
     }
+
+    /* Tanoshii Japanese-inspired decorative details */
+    body:before { content: "✿"; position: fixed; z-index: 0; left: 12px; bottom: 18px; color: #e7a0b1; opacity: .22; font-size: 58px; pointer-events: none; }
+    body:after { content: "✿"; position: fixed; z-index: 0; right: 16px; top: 115px; color: #e7a0b1; opacity: .18; font-size: 48px; pointer-events: none; }
+    .hero-wrap:after { content: ""; width: 150px; height: 112px; right: 22px; bottom: 8px; border: 0; border-radius: 0; opacity: .17; background: linear-gradient(#a66b00,#a66b00) 0 0/100% 12px no-repeat, linear-gradient(#a66b00,#a66b00) 0 20px/100% 9px no-repeat, linear-gradient(#a66b00,#a66b00) 18px 0/10px 100% no-repeat, linear-gradient(#a66b00,#a66b00) calc(100% - 28px) 0/10px 100% no-repeat; pointer-events:none; }
+    .hero-wrap:before { border-color: rgba(150,105,0,.16); }
+    .menu-card, .location-card { background: #fffefa; border-color: #efe4bf; }
+    .see-more { border-color: #d6a600; color: #8b6500; background: #fffdf4; }
+    .see-more:hover { background: #f3d45a; color: #4b3800; }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -32,10 +42,10 @@
     button, input { font: inherit; }
     button { cursor: pointer; }
     .container { width: min(1120px, calc(100% - 36px)); margin: auto; }
-    .topbar { background: var(--red-dark); color: white; font-size: 12px; text-align: center; padding: 8px 12px; letter-spacing: .04em; }
+    .topbar { background: #f0c735; color: #594000; font-size: 12px; text-align: center; padding: 8px 12px; letter-spacing: .04em; }
     header {
-      position: sticky; top: 0; z-index: 20; background: rgba(255,253,251,.94);
-      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(238,229,227,.8);
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,248,.94);
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(239,229,199,.9);
     }
     .nav { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .brand { display: flex; align-items: center; min-width: 0; }
@@ -48,14 +58,14 @@
       border: 0; border-radius: 999px; padding: 13px 19px; font-weight: 800; font-size: 13px;
       transition: .2s ease;
     }
-    .btn-red { background: var(--red); color: white; box-shadow: 0 8px 18px #b51f3228; }
-    .btn-red:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-red { background: #d5a900; color: #3d2d00; box-shadow: 0 8px 18px #b51f3228; }
+    .btn-red:hover { background: #bd9200; transform: translateY(-1px); }
     .btn-light { background: white; color: var(--red); border: 1px solid #f1dadd; }
     .hero { padding: 58px 0 46px; overflow: hidden; }
     .hero-wrap {
       position: relative; min-height: 390px; border-radius: 30px; overflow: hidden;
-      background: linear-gradient(112deg, #781526 0%, #b51f32 53%, #d54a4e 100%);
-      color: white; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center;
+      background: linear-gradient(120deg, #fff0a8 0%, #ffe47a 55%, #fff8d9 100%);
+      color: #382b0b; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center;
       box-shadow: 0 22px 50px rgba(124, 20, 39, .18);
     }
     .hero-wrap:before, .hero-wrap:after {
@@ -64,13 +74,15 @@
     .hero-wrap:before { width: 390px; height: 390px; right: -90px; top: -175px; }
     .hero-wrap:after { width: 270px; height: 270px; right: 0; bottom: -190px; }
     .hero-copy { padding: 52px 20px 52px 56px; position: relative; z-index: 2; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 10px; font-weight: 900; color: #ffe1b4; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 10px; font-weight: 900; color: #8a6500; }
     h1 { font-family: "Noto Sans JP", "Arial Black", sans-serif; font-weight: 900; font-size: clamp(42px, 6vw, 68px); line-height: .98; margin: 17px 0; letter-spacing: -.04em; }
-    .hero-copy p { max-width: 430px; color: #ffe9e7; line-height: 1.7; font-size: 15px; margin: 0 0 25px; }
+    .hero-copy p { max-width: 430px; color: #66521c; line-height: 1.7; font-size: 15px; margin: 0 0 25px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .hero-art { position: relative; z-index: 1; min-height: 340px; display: grid; place-items: center; padding: 25px; }
-    .hero-art img { width: min(100%, 430px); height: 310px; object-fit: cover; border-radius: 24px; transform: rotate(3deg); border: 8px solid rgba(255,255,255,.16); box-shadow: 0 25px 45px #3d071b66; }
-    .hero-art .seal { position: absolute; right: 10%; bottom: 30px; background: #fff8ed; color: var(--red-dark); width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: "Noto Sans JP", sans-serif; font-weight: 900; font-size: 11px; font-weight: bold; line-height: 1.1; transform: rotate(-10deg); border: 2px solid var(--gold); }
+    .hero-art img { width: min(100%, 430px); height: 310px; object-fit: cover; border-radius: 3px; transform: rotate(2deg); border: 12px solid #fffef7; border-bottom-width: 28px; box-shadow: 0 18px 32px rgba(80,58,0,.24); position: relative; }
+    .hero-art:before { content: ""; position: absolute; z-index: 4; top: 13px; left: 50%; transform: translateX(-50%); width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff5d2 0 12%, #c83d2d 18% 68%, #81231d 100%); box-shadow: 0 2px 4px #533b2670; }
+    .hero-art:after { content: "✿"; position: absolute; z-index: 3; right: 4%; top: 8px; color: #d9829b; font-size: 42px; text-shadow: 0 2px 5px #fff; transform: rotate(14deg); pointer-events:none; }
+    .hero-art .seal { position: absolute; right: 10%; bottom: 30px; background: #fffdf1; color: #8f6500; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: "Noto Sans JP", sans-serif; font-weight: 900; font-size: 11px; font-weight: bold; line-height: 1.1; transform: rotate(-10deg); border: 2px solid var(--gold); }
     section { padding: 42px 0; scroll-margin-top: 90px; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
     .kicker { color: var(--red); font-size: 10px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
@@ -339,7 +351,6 @@
           return `<article class="menu-card">
             <div class="menu-photo">
               <img src="${escapeAttr(menuImageUrl(item.image))}" alt="${escapeAttr(name)}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=75'">
-              ${item.category ? `<span class="tag">${escapeHtml(item.category)}</span>` : ""}
             </div>
             <div class="menu-info">
               <h3>${escapeHtml(name)}</h3>
